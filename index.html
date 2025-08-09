@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Pass Smith · 密码锻造厂</title>
+    <meta name="description" content="离线可用的强密码生成器与强度评估工具" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <svg class="logo" width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2c-3 0-6 2-6 5.5 0 5.5 6 10.5 6 10.5s6-5 6-10.5C18 4 15 2 12 2z" fill="url(#g1)"/>
+          <path d="M12 7.25a1.75 1.75 0 110 3.5 1.75 1.75 0 010-3.5zm0 5.25a4.25 4.25 0 100-8.5 4.25 4.25 0 000 8.5z" fill="#fff" fill-opacity=".9"/>
+          <defs>
+            <linearGradient id="g1" x1="4" y1="2" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#60a5fa"/>
+              <stop offset="1" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1 class="app-title gradient-text">Pass Smith</h1>
+      </div>
+      <p class="app-subtitle">离线强密码生成器 · 强度评估 · 一键复制</p>
+    </header>
+
+    <main class="app-main" role="main">
+      <section class="generator" aria-labelledby="generator-heading">
+        <h2 id="generator-heading" class="section-title">生成器</h2>
+
+        <div class="output-row">
+          <input id="output" class="output" type="password" inputmode="none" autocomplete="off" spellcheck="false" aria-label="生成的密码" readonly />
+          <div class="output-actions">
+            <button id="toggle-visibility" class="btn secondary" type="button" aria-label="显示或隐藏密码">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5c-5 0-9 5-9 7s4 7 9 7 9-5 9-7-4-7-9-7zm0 11a4 4 0 110-8 4 4 0 010 8z" fill="currentColor"/></svg>
+              </span>
+              <span class="btn-label">显示</span>
+            </button>
+            <button id="copy" class="btn primary" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 8V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="btn-label">复制</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="strength" aria-live="polite">
+          <div class="strength-row">
+            <label for="strength-meter">强度</label>
+            <div id="strength-text" class="strength-text">—</div>
+          </div>
+          <meter id="strength-meter" class="sr-only" min="0" max="100" low="25" high="75" optimum="100" value="0" aria-describedby="strength-text"></meter>
+          <div class="strength-bar" aria-hidden="true">
+            <div id="strength-fill" class="strength-fill"></div>
+          </div>
+        </div>
+
+        <form id="form" class="controls" autocomplete="off">
+          <fieldset class="length">
+            <legend>长度</legend>
+            <div class="length-row">
+              <input id="length" type="range" min="4" max="128" step="1" value="16" aria-label="长度滑块" />
+              <input id="length-number" type="number" min="4" max="128" step="1" value="16" aria-label="长度数值" />
+            </div>
+          </fieldset>
+
+          <fieldset class="charset">
+            <legend>字符集</legend>
+            <label class="checkbox">
+              <input id="lowercase" type="checkbox" checked /> 小写字母 a-z
+            </label>
+            <label class="checkbox">
+              <input id="uppercase" type="checkbox" checked /> 大写字母 A-Z
+            </label>
+            <label class="checkbox">
+              <input id="numbers" type="checkbox" checked /> 数字 0-9
+            </label>
+            <label class="checkbox">
+              <input id="symbols" type="checkbox" /> 符号
+            </label>
+
+            <div class="inline">
+              <label for="custom-symbols">自定义符号</label>
+              <input id="custom-symbols" type="text" placeholder="可留空，例如 !@#" inputmode="latin" />
+            </div>
+          </fieldset>
+
+          <fieldset class="filters">
+            <legend>过滤</legend>
+            <label class="checkbox">
+              <input id="exclude-similar" type="checkbox" /> 排除相似字符 (i I l 1 O 0)
+            </label>
+            <label class="checkbox">
+              <input id="exclude-ambiguous" type="checkbox" /> 排除易混淆符号 ({}[]()/\'"`~,;:.<>)
+            </label>
+          </fieldset>
+
+          <div class="actions">
+            <button id="generate" class="btn primary" type="button">立即生成</button>
+            <button id="regenerate" class="btn" type="button">再来一个</button>
+          </div>
+
+          <p class="hint">提示：按 G 生成、按 C 复制；设置会自动保存到本地。</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <p>
+        本工具完全在本地浏览器中运行，不会上传任何数据。
+        源码在 GitHub：<a href="https://github.com/" target="_blank" rel="noopener">pass-smith</a>
+      </p>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+  </html>
+
+
